@@ -23,9 +23,10 @@ October and November, organic leads this month are" (CRM paste: 74 organic leads
 - New tab "Nov 2026 review" (sheetId 23) and `docs/NOV-2026-REVIEW.md`: clicks -10% (per day -7%),
   projects on sale up, older projects -304, forms 6 = 6, people who enquired 30 against 46, CRM 74
   against 93.
-- Two warnings found: (a) since 26 Nov GA counts many Google Ads visits as organic (GA organic about
-  560 a day against 140 Search Console clicks; cpc down from 290 to 130 a day; site keeps gclid, so
-  Ads side, not proven); Dashboard A7 carries a warning line. (b) Since 28 Nov every main page ranks
+- Two warnings found: (a) since 26 Nov GA shows about 420 extra "organic" visits a day (GA organic about
+  560 a day against 140 Search Console clicks; landing on ad pages; site keeps gclid). Paid search clicks
+  really fell 35-45% from 26 Nov per Google Ads (budget/target changes 25 Nov), so the source of the
+  extra visits is not proven; Dashboard A7 carries a warning line. (b) Since 28 Nov every main page ranks
   1.5 to 3.6 places lower (site average 5.6 to 8.3); cause not proven; recheck 10 Dec.
 - OpenSEO AI check due 30 Nov did not run; costs about 90 credits, run only on the owner's say-so.
 - Next: recheck rankings 10 Dec; remove the A7 warning when ROI fixes tracking; ROI's Nov report into

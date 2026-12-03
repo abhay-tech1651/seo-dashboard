@@ -14,7 +14,7 @@ the owner) and OpenSEO's AI visibility tracker. The same review is in the Sheet,
 3. Sure leads held: 6 people sent a form from Google search in both months. Taps fell: WhatsApp 16
    people (26 in Oct), Contact us 9 (15). People who enquired in any way: 30 against 46.
 4. County's CRM: 74 organic leads in November against 93 in October (-20%; Sep 68); 14 qualified.
-5. Two warnings (below): ad visits counted as organic since 26 Nov; site-wide ranking slip since 28 Nov.
+5. Two warnings (below): about 420 extra "organic" visits a day in Analytics since 26 Nov; site-wide ranking slip since 28 Nov.
 
 ## The numbers
 
@@ -56,19 +56,21 @@ county_107_lead 2 (1 person).
 
 /cleocounty is new on the County site (+101 clicks): Cleo's old domain now redirects here.
 
-## Warning a: paid ad visits counted as organic since 26 Nov
+## Warning a: about 420 extra "organic" visits a day in Analytics since 26 Nov
 
 - GA google / organic sessions: about 135 a day (1-25 Nov) to about 560 a day (27 Nov-2 Dec).
-  Search Console clicks stayed about 140 a day, so these cannot be search visits.
-- GA google / cpc: about 290 a day to about 130 a day over the same days.
-- The extra "organic" sessions land on / (1,213), /county107 (818), /ivorycounty (788).
-- ROI_Ivory_Non_Brand_Search fell from about 97 to about 23 sessions a day. ROI_Display_Remarketing_Sept_2026
-  (106 key events 1-25 Nov) is gone from GA.
-- Tested 3 Dec: the site keeps `gclid` through its 301 redirects (/county107 to /county107/, bare
-  domain to www), so the site does not strip it.
-- Not proven: the Ads-side cause (auto-tagging, tracking template, final URL suffix, Ads-GA link).
-  Ask ROI. GA organic visits for Nov (6,562) are inflated by about 2,200; clean estimate about 4,300.
-- Passed to the Google Ads session (Ivory search strategy structure) the same day.
+  Search Console clicks stayed about 140 a day, so about 420 a day cannot be Google search visits.
+- They land on / (1,213), /county107 (818), /ivorycounty (788), the ad landing pages; nearly all are
+  new visitors from India.
+- Paid search really fell too (corrected 3 Dec after the Google Ads session checked Google Ads' own
+  search terms report): clicks about 210-290 a day (12-25 Nov), 156-171 a day (26-30 Nov), about 120
+  a day (1-2 Dec), after Competitor budgets 3k to 2k and the Ivory target CPA 10k to 5k on 25 Nov, and
+  287 negatives added on 1 Dec. Ads conversions show no step change. GA google / cpc fell 290 to 130 a day.
+- ROI_Display_Remarketing_Sept_2026 (106 key events 1-25 Nov) is gone from GA.
+- Tested 3 Dec: the site keeps `gclid` through its 301 redirects, so the site does not strip it.
+- Not proven: where the extra "organic" visits come from (possibly non-search ad types such as
+  YouTube, Display or Demand Gen losing their tag). Ask ROI. GA organic visits for Nov (6,562) are
+  inflated by about 2,200; clean estimate about 4,300.
 
 ## Warning b: site-wide ranking slip since 28 Nov
 
@@ -88,7 +90,7 @@ run it when the owner says.
 
 ## What to do now
 
-1. Send warning a to ROI (Google Ads) today.
+1. Send warning a to ROI today and ask which ad visits lost their tag from 26 Nov.
 2. Look at rankings again on 10 Dec; if still low, ask ROI and the web team for site changes 25-28 Nov.
 3. Ask the CRM team to mark leads from the website / Google search separately.
 4. Run the AI check when the owner says (about 90 credits).
