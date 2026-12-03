@@ -1,0 +1,95 @@
+# November 2026 review: SEO against October
+
+Written 3 Dec 2026. Sources: Search Console (https://www.countygroup.in/), Google Analytics 4
+(property 389974595) through OpenSEO, County's CRM "Status Lead Summary" (lead type Organic, pasted by
+the owner) and OpenSEO's AI visibility tracker. The same review is in the Sheet, tab "Nov 2026 review"
+(sheetId 23).
+
+## In one minute
+
+1. Google search brought 10% fewer clicks: 3,865 against 4,289 (per day 129 against 138, -7%).
+   Fewer people searched for County's older projects; rankings held for most of the month.
+2. The four projects on sale held or grew: Ivory +28, Cocoa +33, Jade +9, Clove +1 clicks. The fall
+   is in older projects (Center Court -125, County 107 -103, Coco County -98).
+3. Sure leads held: 6 people sent a form from Google search in both months. Taps fell: WhatsApp 16
+   people (26 in Oct), Contact us 9 (15). People who enquired in any way: 30 against 46.
+4. County's CRM: 74 organic leads in November against 93 in October (-20%; Sep 68); 14 qualified.
+5. Two warnings (below): ad visits counted as organic since 26 Nov; site-wide ranking slip since 28 Nov.
+
+## The numbers
+
+| Measure | Oct 2026 | Nov 2026 | Change | Source |
+|---|---|---|---|---|
+| Clicks from Google | 4,289 | 3,865 | -10% | Search Console |
+| Clicks per day | 138 | 129 | -7% | Search Console |
+| Times shown | 132,958 | 127,507 | -4% | Search Console |
+| Click rate | 3.2% | 3.0% | -0.2 pts | Search Console |
+| Average position | 5.9 | 5.9 | same (8.3 from 28 Nov) | Search Console |
+| Clicks, searches naming County or a project | 2,404 | 2,083 | -321 | Search Console |
+| Clicks, new-buyer searches | 206 | 182 | -24 | Search Console |
+| Clicks, search hidden by Google | 1,679 | 1,600 | -79 | Search Console |
+| Clicks a year earlier | | Nov 2025 5,009 | -23% on the year | Search Console |
+| Visits from search engines, as GA shows | 5,125 | 6,562 | +28% (wrong) | GA Organic Search |
+| Visits without the ad mix-up (estimate) | 5,125 | about 4,300 | about -16% | GA daily, 1-25 Nov pace 143/day |
+| People who enquired | 46 | 30 | -35% | GA key events |
+| WhatsApp / Contact us / forms (people) | 26 / 15 / 6 | 16 / 9 / 6 | | GA |
+| Enquiry events (times) | 72 | 37 | -49% | GA |
+| Visits from AI assistants | 77 | 72 | -6% | GA |
+| Organic leads in CRM | 93 | 74 | -20% | CRM |
+
+CRM November detail: Direct 49, Chatbox Organic 12, WhatsApp Organic 11, Comments & DMs 2. Status:
+Q 14, P 3, DQ 45, Duplicate 5, Blank 7 (qualified 22.6%). The CRM's "Organic" means "not paid", so it
+is not the same as Google search; 49 of 74 are "Direct".
+
+Forms from Google search in November (GA thank-you events): Ivory 2, Coco County 1, Ivy 1, Jade 1,
+county_107_lead 2 (1 person).
+
+## Projects on sale (clicks)
+
+| Project | Oct | Nov | Change |
+|---|---|---|---|
+| Ivory County (incl. Gold) | 465 | 493 | +28 |
+| Cocoa County | 79 | 112 | +33 |
+| Jade County | 144 | 153 | +9 |
+| Clove County | 74 | 75 | +1 |
+| Older projects | 1,826 | 1,522 | -304 |
+
+/cleocounty is new on the County site (+101 clicks): Cleo's old domain now redirects here.
+
+## Warning a: paid ad visits counted as organic since 26 Nov
+
+- GA google / organic sessions: about 135 a day (1-25 Nov) to about 560 a day (27 Nov-2 Dec).
+  Search Console clicks stayed about 140 a day, so these cannot be search visits.
+- GA google / cpc: about 290 a day to about 130 a day over the same days.
+- The extra "organic" sessions land on / (1,213), /county107 (818), /ivorycounty (788).
+- ROI_Ivory_Non_Brand_Search fell from about 97 to about 23 sessions a day. ROI_Display_Remarketing_Sept_2026
+  (106 key events 1-25 Nov) is gone from GA.
+- Tested 3 Dec: the site keeps `gclid` through its 301 redirects (/county107 to /county107/, bare
+  domain to www), so the site does not strip it.
+- Not proven: the Ads-side cause (auto-tagging, tracking template, final URL suffix, Ads-GA link).
+  Ask ROI. GA organic visits for Nov (6,562) are inflated by about 2,200; clean estimate about 4,300.
+- Passed to the Google Ads session (Ivory search strategy structure) the same day.
+
+## Warning b: site-wide ranking slip since 28 Nov
+
+Average position by page, 21-25 Nov against 28 Nov-2 Dec: home 6.7 to 9.6; /cleocounty 4.5 to 6.0;
+/ivorycounty 4.7 to 6.0; /county107 5.4 to 7.2; /cocoacounty 2.6 to 4.0; /centercourt 5.2 to 8.8;
+/jadecounty 5.0 to 8.5. Daily site average went from about 5.6 to 8.3 on 28 Nov and stayed there to
+2 Dec; clicks barely moved (most clicks are name searches). Cause not proven: a Google update or a
+site-wide change. Site changes seen on 27 Nov: 22 Cocoa titles and descriptions rewritten, Cleo
+redirects, Bing verification, OAI-SearchBot allowed (cre/outputs/digital_hygiene/2026-11-27-implementation).
+Check again on 10 Dec.
+
+## AI answers
+
+OpenSEO's monthly AI visibility check due 30 Nov did not run; the last run is 1 Nov (County or a
+project named in 13 of 38 answers; the tool's own count 5 of 38). A run costs about 90 credits; only
+run it when the owner says.
+
+## What to do now
+
+1. Send warning a to ROI (Google Ads) today.
+2. Look at rankings again on 10 Dec; if still low, ask ROI and the web team for site changes 25-28 Nov.
+3. Ask the CRM team to mark leads from the website / Google search separately.
+4. Run the AI check when the owner says (about 90 credits).
+5. Type ROI's November report into Agency check when it comes.

@@ -54,7 +54,8 @@ blog tools, social reports) lives elsewhere and is deliberately left out of this
 | 27 Nov | d4e5cb7, 6782171 | Enquiries counted as people, by kind (WhatsApp, Contact us, forms): new Raw GA enquiries tab, script installed |
 | 27 Nov | c576357, dcac0dc | Microsoft Clarity guide (`docs/CLARITY-GUIDE.md`) with the blog findings |
 | 27 Nov | 6f1dcdd | Clarity deep dive into the top Cocoa blog, heatmap screenshots in `docs/clarity-2026-11-27/` |
-| 27 Nov | (this commit) | Hand-over for the office laptop: where we stopped, open questions, memory copies |
+| 27 Nov | 432a8de | Hand-over for the office laptop: where we stopped, open questions, memory copies |
+| 3 Dec | (this commit) | November review against October (Sheet tab + `docs/NOV-2026-REVIEW.md`), CRM Nov 74 organic leads, warnings: ads counted as organic since 26 Nov, ranking slip since 28 Nov |
 
 ## Owner's standing rules (also in memory)
 

@@ -4440,3 +4440,14 @@ User: "inquiries I don't understand. Please make me understand ... change the da
 - User: "no not yet just push everything and make sure I'm able to work on this from my home machine ... push everything and context whatever done today, will see everything in detail in office laptop".
 - Checked every repo: seo-dashboard, str-qc, county-search-authority and ad-analysis already in sync. county-workspace had new digital-hygiene folders (23-27 Nov) not yet pushed; scanned them (only public website copies, the site's own public numbers and account details, a public Maps key already in the site's HTML; no lead data, no passwords) and pushed. The Blog Studio repo (county-blog-authority) was left alone: out of scope, its 35 local changes date from Oct and GitHub has 2 newer commits from elsewhere, so it needs the owner to merge.
 - Hand-over: README timeline, CONTEXT.md open questions, Clarity memory note updated.
+
+## User · 2026-12-03
+
+pull everything for November now, SEO and everything to be done, and update the SEO dashboard, and have to analysis for October and November SEO-wise and everything; organic leads this month are (pasted CRM Status Lead Summary, 1-30 Nov, Organic: Direct 49, Chatbox 12, WhatsApp 11, Comments & DMs 2; total 74; Q 14, P 3, DQ 45, Duplicate 5, Blank 7).
+
+## Claude · 2026-12-03 (actions, condensed)
+
+- Read the Sheet: daily refresh 3 Dec 07:42 had all of November. Set Dashboard B3 = Last full month.
+- OpenSEO pulls: GA organic overview daily (1 Nov-2 Dec), GA key events by event and landing page (Nov), Search Console by date, by branded classification (Oct, Nov) and by page (21-25 Nov, 28 Nov-2 Dec), GA source/medium and campaigns (1-25 Nov, 27 Nov-2 Dec), organic landing pages, country, AI visibility trend.
+- Found: GA google/organic jumped to ~560/day from 26-27 Nov while Search Console clicks stayed ~140/day; google/cpc fell; extra sessions on the ad landing pages. curl test: site keeps gclid through redirects. Found: positions slipped site-wide from 28 Nov.
+- Sheet: Agency check N5 = 74 (+ note); new tab Nov 2026 review (sheetId 23); Dashboard A7 warning line. Repo: docs/NOV-2026-REVIEW.md, LAYOUT.md, CONTEXT.md, README timeline. Sent the ads-tracking finding to the Google Ads session.

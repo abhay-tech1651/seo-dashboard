@@ -11,6 +11,7 @@ only the formula in the top-left cell.
 | Tab | sheetId |
 |---|---|
 | Dashboard | 0 |
+| Nov 2026 review | 23 |
 | Month by month | 21 |
 | Agency check | 22 |
 | Projects | 3 |
@@ -157,6 +158,19 @@ A29; month by month (chart 183833413, Chart workings A1:D17) anchored at A64. So
 - `A61`: ROI report
 - `B61`: `=IFERROR(LET(r,XLOOKUP(PERIOD_A_START,'Agency check'!$A$5:$A$19,'Agency check'!$C$5:$C$19),g,XLOOKUP(PERIOD_A_START,'Agency check'!$A$5:$A$19,'Agency check'!$D$5:$D$19),IF(r="","ROI's report for "&TEXT(PERIOD_A_START,"mmmm yyyy")&" is not in yet. When it arrives, type its numbers on the Agency check tab.","ROI's report for "&TEXT(PERIOD_A_START,"mmmm yyyy")&" gives "&TEXT(r,"#,##0")&" organic visits; Google Analytics has "&TEXT(g,"#,##0")&" from Google search. Their reports still give no enquiry count.")),"ROI's report for "&TEXT(PERIOD_A_START,"mmmm yyyy")&" is not on the Agency check tab.")`
 - `A63`: Month by month: clicks from Google (month picked in blue, compared month in grey)
+
+## Nov 2026 review (added 3 Dec 2026)
+
+Typed text, no formulas: a one-off review of November against October (same text as
+`docs/NOV-2026-REVIEW.md`). A1 title (navy), A3 `=HYPERLINK("#gid=0","← Back to the Dashboard")`, rows 4-9 in one minute,
+rows 11-30 numbers table (A Measure, B Oct, C Nov, D Change, E Source), rows 32-38 projects on sale, rows 40-42
+warning a (ads counted as organic), rows 44-53 warning b (ranking slip, page table), rows 55-60 what to do.
+Text rows are merged A:E. Next month: duplicate the tab and retype, or leave it as the November record.
+
+## Dashboard A7 warning (added 3 Dec 2026)
+
+A7:G7 merged, amber, typed text linking to the review tab (#gid=23): Google Analytics counts many Google Ads visits
+as organic since 26 Nov 2026. Delete the text once ROI fixes the tracking. Dashboard B3 is now "Last full month".
 
 ## Month by month
 
