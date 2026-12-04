@@ -4461,3 +4461,14 @@ pull everything for November now, SEO and everything to be done, and update the 
 
 - User: "do something else then ... search console also has new feature, maybe use clarity or google analytics, whatever is possible, can't top up". Then signed in to Search Console, Clarity and Bing in the browser pane.
 - Pulled Oct vs Nov: Search Console Generative AI report, GA4 ai-assistant sources, Clarity AI Visibility Citation, Bing AI Performance. Added "AI answers" section to the Nov 2026 review tab (rows 62-69; item 4 of "What to do now" reworded) and to docs/NOV-2026-REVIEW.md.
+
+## 4 Dec 2026: Oct vs Nov report page + AI search plan
+
+- User asked for a November report with Oct / Nov / Compare, data from every tool, verified; month views
+  without changes; AI search for general queries is the main goal; critique and improve the dashboard; push everything.
+- "SEO sheet" = Google Sheet "County SEO Dashboard" 1DoQWexheJYr8rrFnbHrQmDgGUuE4w8KW9lAOS4Gir3U (tab "Nov 2026 review", sheetId 23).
+- Re-pulled via OpenSEO (no credits): GSC daily, by page, query, device, branded split; GA4 channels, key events, devices.
+  Checks: GSC month totals match daily sums and branded splits exactly; GA key events match 3 Dec pull.
+- Report live: https://claude.ai/artifact/DFoy1DBeXbQbnqF2nB4a87 (slug 633f0530-335c-4199-90bf-a07b56466cb8), file dashboard/nov-2026-report.html.
+  Data: data/gsc_daily_oct_nov.csv, data/generic_queries_nov.csv. Plan + critique: docs/AI-SEARCH-PLAN-DEC-JAN.md.
+- GSC Wizard needs /mcp sign-in; not used.

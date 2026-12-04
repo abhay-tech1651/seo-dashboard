@@ -7,6 +7,8 @@ number) and `docs/NOTES.md` (questions already answered).
 **After every piece of work:** update `sheets/CONTEXT.md` (or the relevant notes), refresh
 `context/SESSION-LOG.md` and `context/memory/`, and push to `main`, so nothing is lost between machines.
 
+**Monthly report (4 Dec 2026): `dashboard/nov-2026-report.html`, live at https://claude.ai/artifact/DFoy1DBeXbQbnqF2nB4a87 (Oct / Nov / Compare). AI search plan + dashboard critique: `docs/AI-SEARCH-PLAN-DEC-JAN.md`.**
+
 **Main dashboard now (22 Nov 2026): the Google Sheet "County SEO Dashboard".** Read
 `sheets/CONTEXT.md` and `sheets/SETUP.md` before touching it. The claude.ai dashboards below are older.
 

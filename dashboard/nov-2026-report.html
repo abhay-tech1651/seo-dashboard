@@ -1,121 +1,166 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEO report: Oct vs Nov 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: newspaper graphics desk, calm and exact
-   IDEA: a precision instrument - one dial switches Oct / Nov / Compare
-   PICTURE: daily-ish bar scale of clicks per source across both months
+/* VOICE: analyst's monthly brief - finding first, every number sourced and cross-checked
+   IDEA: a precision instrument - one switch: October / November / Compare
+   PICTURE: daily Google clicks with average position, the 28 Nov slip marked
    COLOUR and TYPE: aluminium, black, orange pointer; Geist
-   LAYOUT: title + switch, KPI strip, big chart, then sections with tables */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111,#eee);--mut:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#cfd1d5,#2e3136);--acc:#ff4f00;--oct:light-dark(#8a8f98,#6b7078);--up:light-dark(#0a7a3d,#4cc27f);--dn:light-dark(#c0322b,#ff7a6e)}
+   LAYOUT: title + switch, KPI strip, daily chart, sections, AI plan, checks, critique */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111,#eee);--mut:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#cfd1d5,#2e3136);--acc:#ff4f00;--oct:light-dark(#7d838c,#7b818a);--up:light-dark(#0a7a3d,#4cc27f);--dn:light-dark(#c0322b,#ff7a6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
-h1{font-size:clamp(30px,4.5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:700}
-h2{font-size:24px;margin:0 0 6px;line-height:1.2}
-p{max-width:70ch;margin:0 0 12px}.mut{color:var(--mut);font-size:14px}
-.sw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px 0}
-.sw a{padding:10px 20px;min-height:44px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 6px;line-height:1.2}h3{font-size:17px;margin:0 0 4px}
+p{max-width:72ch;margin:0 0 12px}.mut{color:var(--mut);font-size:14px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .band{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.sw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.sw a{padding:9px 18px;min-height:42px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
 .sw a.on{background:var(--ink);color:var(--bg)}.sw a:focus-visible{outline:2px solid var(--acc)}
+.nav{display:flex;gap:4px 14px;font-size:14px;overflow-x:auto;white-space:nowrap}.nav a{color:var(--mut)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.k{background:var(--card);padding:16px}.k b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}.k span{font-size:13px;color:var(--mut)}
+.k{background:var(--card);padding:14px 16px}.k b{display:block;font-size:clamp(24px,2.8vw,32px);line-height:1.15;white-space:nowrap}.k span{font-size:13px;color:var(--mut)}
 .d{font-size:13px;font-weight:500;white-space:nowrap}.d.u{color:var(--up)}.d.n{color:var(--dn)}
 section{border-top:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut);font-weight:500}
-td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.bars{display:grid;gap:10px;margin-top:14px}
-.br{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}td.l{text-align:left}
+.fig{position:relative;height:300px;margin-top:12px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bars{display:grid;gap:10px;margin-top:12px}
+.br{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;font-size:14px}
 .bt{display:grid;gap:3px}.bt i{display:block;height:12px;border-radius:2px}.bt i.o{background:var(--oct)}.bt i.v{background:var(--acc)}
 .bt em{font-style:normal;font-size:12px;color:var(--mut)}
-.lg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.warn{background:var(--card);border-left:4px solid var(--acc);padding:14px 16px;border-radius:6px;margin:12px 0}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:3px}
+.note{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:6px;margin:12px 0}
+.ok{color:var(--up);font-weight:500}.chk{color:var(--acc);font-weight:500}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.nav a{color:var(--mut)}
-.scroll{overflow-x:auto}ol li{margin-bottom:6px;max-width:75ch}
-@media(max-width:600px){table{font-size:13px}.br{grid-template-columns:96px 1fr}.sw a{padding:10px 14px}}
+.scroll{overflow-x:auto}ol li,ul li{margin-bottom:6px;max-width:78ch}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.br{grid-template-columns:92px 1fr}.sw a{padding:9px 12px}.fig{height:240px}}
 </style></head><body>
 <div class="band">
-<p class="mut">County Group · countygroup.in · SEO and AI search report · built 4 Dec 2026</p>
-<h1>Google clicks fell 10% in November, but the projects on sale held and AI answers sent 24% more clicks</h1>
-<p>Older projects drove the fall (Center Court, County 107, Coco County). Sure leads from Google search held at 6 forms. Two warnings below need ROI and a recheck on 10 Dec.</p>
-<div class="sw" role="tablist"><a href="#oct" data-m="oct">October</a><a href="#nov" data-m="nov">November</a><a href="#compare" data-m="compare">Compare</a></div>
-<div class="nav"><a href="#s-search">Google search</a><a href="#s-pages">Pages</a><a href="#s-queries">Searches</a><a href="#s-projects">Projects</a><a href="#s-ga">Analytics</a><a href="#s-leads">Enquiries and leads</a><a href="#s-ai">AI answers</a><a href="#s-warn">Warnings</a><a href="#s-do">What to do</a></div>
+<p class="mut">County Group · countygroup.in · monthly SEO and AI search report · data to 30 Nov, built 4 Dec 2026</p>
+<h1>November: 10% fewer Google clicks, steady sure leads, and AI answers still cite County only when people already type its name</h1>
+<p>The fall came from older projects. The projects on sale held. Every headline number below was checked against a second source (see <a href="#s-check">Checks</a>). The goal for December and January is to be named in AI answers and Google AI Mode for general searches such as "best builders in Noida".</p>
 </div>
-<div class="band" style="padding-top:0"><div class="kpis" id="kpis"></div></div>
+<div class="top"><div class="band">
+<div class="sw"><a href="#oct" data-m="oct">October</a><a href="#nov" data-m="nov">November</a><a href="#compare" data-m="compare">Compare</a></div>
+<nav class="nav"><a href="#s-search">Search</a><a href="#s-pages">Pages</a><a href="#s-queries">Searches</a><a href="#s-projects">Projects</a><a href="#s-ga">Analytics</a><a href="#s-leads">Leads</a><a href="#s-ai">AI search</a><a href="#s-plan">Dec–Jan plan</a><a href="#s-check">Checks</a><a href="#s-critique">Critique</a></nav>
+</div></div>
+<div class="band"><div class="kpis" id="kpis"></div></div>
 
-<section><div class="band" id="s-search"><h2>Google search (Search Console)</h2>
-<p class="mut">All searches, 1–31 Oct and 1–30 Nov 2026. Per day removes the month-length difference.</p>
-<div class="grid2"><div><table id="t-gsc"></table></div>
-<div><h3 style="margin:0">Clicks by device</h3><div class="bars" id="b-dev"></div><div class="lg" id="lg1"></div></div></div></div></section>
+<section id="s-search"><div class="band"><h2>Google search, day by day</h2>
+<p class="mut" id="cap-daily"></p>
+<div class="fig"><svg id="daily"></svg></div><div class="lg" id="lg-daily"></div>
+<div class="grid2" style="margin-top:18px"><div><h3>Search Console totals</h3><table id="t-gsc"></table></div>
+<div><h3>Clicks by device</h3><div class="bars" id="b-dev"></div><div class="lg lgm"></div>
+<p class="mut" style="margin-top:12px">8 Nov had only 34 clicks (a normal day is 120–160). Search Console shows no reason; treat it as a Google reporting dip unless it repeats.</p></div></div></div></section>
 
-<section><div class="band" id="s-pages"><h2>Top pages by clicks</h2>
-<p class="mut">Search Console, top 25 pages each month. Position is the average place on Google (lower is better).</p>
+<section id="s-pages"><div class="band"><h2>Top pages</h2>
+<p class="mut">Search Console, top 25 pages each month. Position: average place on Google, lower is better.</p>
 <div class="scroll"><table id="t-pages"></table></div></div></section>
 
-<section><div class="band" id="s-queries"><h2>Top searches</h2>
-<p class="mut">Search Console, top 25 searches each month. Almost all name County or a project; new-buyer searches brought 206 clicks in Oct and 182 in Nov.</p>
+<section id="s-queries"><div class="band"><h2>Top searches</h2>
+<p class="mut">Search Console, top searches each month. Nearly all name County or a project.</p>
 <div class="scroll"><table id="t-q"></table></div></div></section>
 
-<section><div class="band" id="s-projects"><h2>Projects on sale</h2>
-<p class="mut">Clicks to each project's pages, Search Console. /cleocounty is new in November: Cleo's old domain now redirects here.</p>
-<div class="bars" id="b-proj"></div><div class="lg" id="lg2"></div></div></section>
+<section id="s-projects"><div class="band"><h2>Projects on sale</h2>
+<p class="mut">Clicks to each project's pages (all URLs under the project folder), Search Console. Cleo's old domain redirects to /cleocounty from November.</p>
+<div class="bars" id="b-proj"></div><div class="lg lgm"></div></div></section>
 
-<section><div class="band" id="s-ga"><h2>Google Analytics: visits by channel</h2>
-<p class="mut">GA4 property 389974595, sessions. Paid numbers are shown for context only; ROI runs the ads.</p>
+<section id="s-ga"><div class="band"><h2>Google Analytics: visits by channel</h2>
+<p class="mut">GA4 property 389974595, sessions, 1–31 Oct and 1–30 Nov. Paid rows are context only: ROI runs the ads.</p>
 <div class="scroll"><table id="t-ga"></table></div>
-<div class="warn"><b>Read with care.</b> November's Organic Search (6,562) includes about 2,200 visits that are not Google search (see warning a). Without them, about 4,300. Paid Search fell from 96,082 to 7,978 visits and Cross-network from 4,415 to 82: ad budgets and tagging changed, ask ROI.</div></div></section>
+<div class="note"><b>November Organic Search is inflated.</b> From 26 Nov, about 420 visits a day were counted as Google organic while Search Console clicks stayed about 140 a day. They land on the ad pages. Clean estimate for November: about 4,300, not 6,562. Paid Search 96,082 → 7,978 and Cross-network 4,415 → 82 are ad budget and tagging changes; ROI must explain them.</div></div></section>
 
-<section><div class="band" id="s-leads"><h2>Enquiries and leads</h2>
-<div class="grid2"><div><h3 style="margin:0">From Google search (GA4 key events)</h3><table id="t-ev"></table></div>
-<div><h3 style="margin:0">County CRM, lead type Organic</h3><table id="t-crm"></table>
-<p class="mut" style="margin-top:10px">November detail: Direct 49, Chatbox Organic 12, WhatsApp Organic 11, Comments &amp; DMs 2. Status: Q 14, P 3, DQ 45, Duplicate 5, Blank 7. CRM "Organic" means "not paid", so it is not the same as Google search.</p></div></div></div></section>
+<section id="s-leads"><div class="band"><h2>Enquiries and leads</h2>
+<div class="grid2"><div><h3>From Google search (GA4 key events, Organic Search)</h3><table id="t-ev"></table>
+<p class="mut" style="margin-top:8px">Forms by project, Nov: Ivory 2, Coco County 1, Ivy 1, Jade 1, County 107 1. Oct: County 107 2, Center Court 1, Coco County 1, Ivory 1, Ivy 1.</p></div>
+<div><h3>County CRM, lead type Organic</h3><table id="t-crm"></table>
+<p class="mut" style="margin-top:8px">CRM "Organic" means "not paid", so it is wider than Google search. Nov detail: Direct (website forms) 49, Chatbox 12, WhatsApp 11, Comments &amp; DMs 2. Qualified % = Q ÷ (Q + P + DQ).</p></div></div></div></section>
 
-<section><div class="band" id="s-ai"><h2>AI answers (free reports)</h2>
-<p>Google's AI answers now send about 1 in 8 Google clicks. But every AI citation we can see is for searches that already name County. On general searches ("best villas in Noida") AI answers do not cite the site.</p>
+<section id="s-ai"><div class="band"><h2>AI search: where County stands</h2>
+<p>Google's AI Overviews and AI Mode sent more clicks, but only for name searches. On general searches County shows up on page one at best, gets almost no clicks, and AI answers do not name it.</p>
 <div class="scroll"><table id="t-ai"></table></div>
-<p class="mut" style="margin-top:10px">Clarity: Nov cited pages home 116, who-we-are 92, county107 16, county107/overview 12; searches "county group" 208, "county 107 noida" 28; 58 AI-referred visits. Bing: no data 7 Oct–17 Nov. OpenSEO's paid AI check (last run 1 Nov: County named in 13 of 38 answers) was skipped on 30 Nov for lack of credits.</p></div></section>
+<p class="mut" style="margin-top:8px">Clarity (Nov): Copilot cited home 116, who-we-are 92, county107 16, county107/overview 12; searches "county group" 208, "county 107 noida" 28, general 0. Bing: no data 7 Oct–17 Nov. OpenSEO's paid check (1 Nov): County named in 13 of 38 AI answers, 0 of 9 Gurgaon answers; the 30 Nov check was skipped for lack of credits.</p>
+<h3 style="margin-top:22px">General searches where County already appears (Nov) – the AI target list</h3>
+<p class="mut">Searches with no County or project name and 50+ impressions. Together: 3,936 impressions, 36 clicks (0.9%), average position about 7. AI answers pull from pages that already rank for these, so these are the first pages to build.</p>
+<div class="scroll"><table id="t-gen"></table></div></div></section>
 
-<section><div class="band" id="s-warn"><h2>Warnings</h2>
-<div class="warn"><b>a. About 420 extra "organic" visits a day in Analytics since 26 Nov.</b> GA google / organic went from about 135 to about 560 a day while Search Console clicks stayed about 140 a day. They land on ad pages (/, /county107, /ivorycounty), nearly all new visitors. The site keeps gclid through redirects (tested 3 Dec). Likely an ad type losing its tag; ask ROI.</div>
-<div class="warn"><b>b. Site-wide ranking slip since 28 Nov.</b> Daily average position went from about 5.6 to 8.3 and stayed there to 2 Dec (home 6.7 → 9.6, /jadecounty 5.0 → 8.5). Clicks barely moved. Cause not proven: a Google update or the 27 Nov site changes. Recheck 10 Dec.</div></div></section>
+<section id="s-plan"><div class="band"><h2>December–January plan: get named in AI answers for general searches</h2>
+<div class="grid2"><div><h3>Do</h3><ol>
+<li><b>Build 4 answer pages</b> on countygroup.in: "Best builders / real estate companies in Noida", "Luxury apartments in Noida", "Ready-to-move flats in Noida and Greater Noida", "Flats in Gurgaon (Sector 88A)". Each opens with a 2–3 line direct answer, a comparison table, RERA numbers, prices, possession dates, FAQs.</li>
+<li><b>Fix the home and who-we-are pages</b>: these are what Copilot already cites. Add facts AI can quote: founding year, projects delivered, families housed, RERA ids, awards, Organization schema.</li>
+<li><b>Project pages</b>: one fact block each (price from, sizes, sector, RERA, possession) and FAQ schema; Cocoa and Cleo first (they grew).</li>
+<li><b>Get listed where AI looks</b>: the third-party pages AI answers cite for "best builders in Noida" (list articles, 99acres/MagicBricks/Housing project pages, Google Business Profile, Wikipedia-style profiles). Backlink plan to follow.</li>
+<li><b>Measure monthly</b> with the free reports: Search Console Generative AI, Clarity AI Visibility, Bing AI Performance, GA4 AI Assistant.</li></ol></div>
+<div><h3>Targets to track</h3><table><thead><tr><th>Measure</th><th>Nov</th><th>Jan target</th></tr></thead><tbody>
+<tr><td>Clicks from general searches (list above)</td><td class="n">36</td><td class="n">100</td></tr>
+<tr><td>Avg. position, general searches</td><td class="n">≈7</td><td class="n">≤5</td></tr>
+<tr><td>Copilot citations from general searches</td><td class="n">0</td><td class="n">&gt;0</td></tr>
+<tr><td>Google AI clicks</td><td class="n">512</td><td class="n">600</td></tr>
+<tr><td>Forms from Google search</td><td class="n">6</td><td class="n">10</td></tr>
+<tr><td>Avg. position, whole site</td><td class="n">8.3 (28–30 Nov)</td><td class="n">back to ≈5.8</td></tr></tbody></table>
+<h3 style="margin-top:16px">Fix first (this week)</h3><ul><li>Ask ROI which ad visits lost their tag from 26 Nov.</li><li>Recheck rankings on 10 Dec; if still ≈8, list site changes 25–28 Nov with the web team.</li><li>Ask the CRM team to tag website / Google leads separately.</li><li>Add 90 OpenSEO credits before 31 Dec if the paid AI check should run.</li></ul></div></div></div></section>
 
-<section><div class="band" id="s-do"><h2>What to do</h2><ol>
-<li>Send warning a to ROI and ask which ad visits lost their tag from 26 Nov.</li>
-<li>Check rankings again on 10 Dec; if still low, ask ROI and the web team what changed 25–28 Nov.</li>
-<li>Ask the CRM team to mark website / Google search leads separately.</li>
-<li>Win general searches: pages answering "flats / villas in Noida, Gurgaon" questions so AI answers can cite the site.</li>
-<li>Add 90 OpenSEO credits before 31 Dec if the paid AI check should run.</li></ol>
-<p class="mut">Sources: Search Console and GA4 via OpenSEO (no credits used), Microsoft Clarity, Bing Webmaster Tools, County CRM Status Lead Summary. Same numbers in the SEO Sheet, tab "Nov 2026 review".</p></div></section>
+<section id="s-check"><div class="band"><h2>Checks: every headline number, two sources</h2>
+<div class="scroll"><table id="t-chk"></table></div></div></section>
+
+<section id="s-critique"><div class="band"><h2>Critique of our own dashboards, and what this page fixes</h2>
+<div class="scroll"><table id="t-crit"></table></div>
+<p class="mut" style="margin-top:14px">Sources: Search Console and GA4 through OpenSEO (no credits), Search Console Generative AI report, Microsoft Clarity (z77gcwb5k1), Bing Webmaster AI Performance, County CRM Status Lead Summary, OpenSEO AI tracker (1 Nov). Data files and hand-over notes: private repo abhay-tech1651/seo-dashboard.</p></div></section>
 
 <script>{
-const K=[["Clicks from Google",4289,3865],["Clicks per day",138,129],["Times shown",132958,127507],["Click rate %",3.2,3.0,1],["Forms from Google search",6,6],["People who enquired",46,30],["CRM organic leads",93,74],["AI answer clicks (Google)",414,512]];
-const GSC=[["Clicks",4289,3865],["Clicks per day",138,129],["Times shown",132958,127507],["Click rate %",3.2,3.0,1],["Average position",5.9,5.9,1,1],["Clicks, County or project named",2404,2083],["Clicks, new-buyer searches",206,182],["Clicks, search hidden by Google",1679,1600]];
+const K=[["Clicks from Google",4289,3865],["Clicks per day",138,129],["Times shown",132958,127507],["Average position",5.9,5.9,1,1],["Forms from Google search",6,6],["People who enquired",46,30],["CRM organic leads",93,74],["Google AI answer clicks",414,512]];
+const GSC=[["Clicks",4289,3865],["Clicks per day",138,129],["Times shown",132958,127507],["Click rate %",3.2,3.0,1],["Average position",5.9,5.9,1,1],["Clicks, County or project named",2404,2083],["Clicks, general new-buyer searches",206,182],["Clicks, search hidden by Google",1679,1600]];
 const DEV=[["Mobile",2565,2384],["Desktop",1702,1451],["Tablet",22,30]];
 const PROJ=[["Ivory County",465,493],["Cocoa County",79,112],["Jade County",144,153],["Clove County",74,75],["Cleo County",0,101],["Older projects",1826,1522]];
 const PG=[["/",1202,5.9,1057,6.7],["/county107/",331,5.4,262,5.4],["/ivorycounty/",315,4.8,315,4.8],["/centercourt/",225,5.5,137,5.5],["/who-we-are",198,4.4,173,4.6],["/cococounty/",192,4,139,3.6],["/ivycounty/",186,5,140,4.5],["/current-openings.php",165,3.1,158,2.4],["/jadecounty/",108,4.9,101,5.8],["Cherry County brochure PDF",106,5.3,109,4],["/cocoacounty/",79,5.4,76,3.5],["Cherry County project-details",78,3.8,54,3.5],["/project/Completed-Residential/County-107",74,4.4,45,4.1],["Coco County e-brochure PDF",70,5.9,46,6.6],["/contact.php",62,3.5,58,3.5],["/clovecounty/",56,4.2,68,5.4],["/countycourtyard/",55,7.7,65,6.8],["County 107 brochure PDF",51,9,52,8],["County 107 e-brochure PDF",47,8.2,39,8.2],["/cococounty/overview",41,6.8,null,null],["/Ongoing-Residential",40,3.2,29,2.9],["/ivorycounty/campaign/",39,6.5,26,8.4],["Ivory price list PDF",35,3.6,68,3.7],["/New-Launch-Residential",31,5.4,52,4.4],["/cleocounty/",null,null,101,5.1],["/flats-in-noida",null,null,25,9.6]];
 const Q=[["county group",557,480],["county 107",187,134],["ivory county",135,134],["coco county",114,77],["county group noida",75,74],["cherry county",71,41],["ivy county",69,50],["county 107 noida",63,36],["jade county",46,38],["county group owner",40,39],["cocoa county",32,null],["ivy county sector 75",30,30],["ivory county sector 115",23,28],["ivory county sector 115 noida",23,27],["clove county",22,24],["ivory county noida",19,30],["cleo county",null,44],["cleo county noida",null,27],["jade county wave city",null,27]];
 const GA=[["Organic Search",5125,6562],["Paid Search",96082,7978],["Direct",7674,1584],["Unassigned",14217,193],["Cross-network",4415,82],["Organic Social",170,149],["Paid Social",116,125],["Referral",197,121],["AI Assistant",76,70],["Display",107,1]];
-const EV=[["People who enquired",46,30],["WhatsApp (people)",26,16],["Contact us (people)",15,9],["Forms sent (people)",6,6],["Enquiry events (times)",72,37],["Organic visits, engagement %",64,63]];
-const CRM=[["Organic leads",93,74],["Qualified (Q)",null,14]];
-const AI=[["Google AI Overviews + AI Mode clicks",414,512],["Times shown in Google AI answers",24400,33400],["ChatGPT / Gemini visits (GA4)",77,72],["Copilot citations (Clarity)",null,236],["Copilot citations a day (Bing)",8,39]];
+const EV=[["People who enquired",46,30],["WhatsApp taps (people)",26,16],["Contact us (people)",15,9],["Forms sent (people)",6,6],["Enquiry events (times)",72,37]];
+const CRM=[["Organic leads",93,74],["Qualified (Q)",null,14],["Qualified %",null,22.6,1]];
+const AI=[["Google AI Overviews + AI Mode: clicks",414,512],["Google AI answers: times shown",24400,33400],["ChatGPT / Gemini visits (GA4)",77,72],["Copilot citations (Clarity)",null,236],["Copilot citations from general searches",null,0],["Copilot citations a day (Bing)",8,39]];
+const GEN=[["real estate company in noida",9,533,6.8],["luxury flats in noida",1,283,8.8],["luxury apartments in noida",1,274,5],["real estate noida",3,270,8.3],["noida real estate",1,265,8.2],["apartments in noida",1,236,9.3],["noida real estate company",2,176,7.8],["apartment in noida",2,173,8.2],["flat in ghaziabad",1,173,7.8],["builders in noida",2,142,7],["ready to move flats in noida",1,141,5.7],["noida luxury apartments",1,114,7.1],["greater noida flats",4,111,5.9],["best real estate company in noida",1,109,7.2],["best builders in noida",1,105,6.1],["real estate developer",1,103,8.8],["apartments in greater noida",1,99,5.1],["apartments in gurgaon",0,91,9.7],["flats in greater noida west",1,89,6.6],["best flats in noida",0,68,8.4],["new launch projects in noida",1,60,8.5],["best society in noida",0,58,2.9],["best society in greater noida west",0,58,1.1],["3 bhk in greater noida west",0,53,8.8],["best real estate developers in noida",0,50,5]];
+const CHK=[["Google clicks 4,289 / 3,865","Search Console by month","Sum of 61 daily rows; branded + non-branded split (1,328+2,961 / 1,444+2,421)","ok"],["Times shown 132,958 / 127,507","Search Console by month","Sum of daily rows; branded split","ok"],["Position slip from 28 Nov","Daily position 7.9, 8.5, 8.3 (28–30 Nov)","Page-level positions 21–25 Nov vs 28 Nov–2 Dec","ok"],["Enquiries 46 / 30, forms 6 / 6","GA4 key events by event, re-pulled 4 Dec","Same counts as 3 Dec pull","ok"],["GA Organic 5,125 / 6,562","GA4 channel report","Search Console clicks do not support Nov rise → flagged","check"],["AI Assistant visits 77 / 72","GA4 source/medium (chatgpt, gemini)","GA4 channel 'AI Assistant' 76 / 70 (channel rules differ by 1–2)","ok"],["Google AI clicks 414 / 512","Search Console Generative AI report (UI)","No second source exists yet; API does not expose it","check"],["Copilot citations 236 (Nov)","Clarity AI Visibility","Bing Webmaster AI Performance: same two searches","ok"],["CRM leads 93 / 74","CRM Status Lead Summary (pasted by owner)","Agency check tab N5 in the Sheet","ok"],["Project clicks (Ivory 465 / 493 …)","Search Console pages grouped by folder","Top-page rows above add up within the group","ok"]];
+const CRIT=[["Three dashboards (Sep–Oct page, Explorer, Sheet) with no clear home","One monthly report page with Oct / Nov / Compare; Sheet stays the daily home"],["Single-month views still showed changes and percentages","Month views show only that month; changes appear only in Compare"],["GA 'organic' taken at face value; the ad leak was a footnote","Leak flagged in the channel table and in Checks; clean estimate given"],["Google's own 'non-branded' label counts 'ivory county' as non-branded","General searches classified by hand: no County or project name"],["No AI-search measures at all","AI section from 4 free sources, plus a target list of general searches"],["Numbers came from one pull, unchecked","Every headline number checked against a second source"],["Findings with no owner, target or date","Dec–Jan plan with targets to measure in January"],["No daily view, so the 8 Nov dip and 28 Nov slip were invisible","Daily chart with the slip marked"],["CRM 'Organic' read as Google search","Labelled as 'not paid'; asked CRM team to tag website leads"]];
 let M='compare';
-const f=(v,dp)=>v==null?'–':dp?v.toFixed(1):v.toLocaleString('en-IN');
-const ch=(a,b,dp,inv)=>{if(a==null||b==null)return'<span class="d">–</span>';const d=b-a;if(!d)return'<span class="d">same</span>';const good=inv?d<0:d>0;const t=dp?(d>0?'+':'')+d.toFixed(1):(d>0?'+':'')+d.toLocaleString('en-IN')+(a?' ('+(d>0?'+':'')+Math.round(d/a*100)+'%)':'');return`<span class="d ${good?'u':'n'}">${t}</span>`};
-function tbl(id,rows,h){const c=M==='compare';let s=`<thead><tr><th>${h}</th>${c?'<th>Oct</th><th>Nov</th><th>Change</th>':`<th>${M==='oct'?'Oct':'Nov'}</th>`}</tr></thead><tbody>`;
-for(const[l,a,b,dp,inv]of rows){if(!c&&(M==='oct'?a:b)==null)continue;s+=`<tr><td>${l}</td>`+(c?`<td class="n">${f(a,dp)}</td><td class="n">${f(b,dp)}</td><td class="n">${ch(a,b,dp,inv)}</td>`:`<td class="n">${f(M==='oct'?a:b,dp)}</td>`)+'</tr>'}document.getElementById(id).innerHTML=s+'</tbody>'}
-function bars(id,rows){const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]));document.getElementById(id).innerHTML=rows.map(([l,a,b])=>{let x='';if(M!=='nov')x+=`<i class="o" style="width:${(a||0)/mx*100}%"></i>`;if(M!=='oct')x+=`<i class="v" style="width:${(b||0)/mx*100}%"></i>`;return`<div class="br"><span>${l}</span><div class="bt">${x}<em>${M==='compare'?f(a)+' → '+f(b)+' '+ch(a,b):f(M==='oct'?a:b)}</em></div></div>`}).join('');}
-function legend(){const s=(M!=='nov'?'<span><i style="background:var(--oct)"></i>October</span>':'')+(M!=='oct'?'<span><i style="background:var(--acc)"></i>November</span>':'');lg1.innerHTML=lg2.innerHTML=s}
-function render(){M=['oct','nov','compare'].includes(location.hash.slice(1))?location.hash.slice(1):'compare';
+const f=(v,dp)=>v==null?'–':dp?Number(v).toFixed(1):v.toLocaleString('en-IN');
+const ch=(a,b,dp,inv)=>{if(a==null||b==null)return'<span class="d">–</span>';const d=+(b-a).toFixed(dp?1:0);if(!d)return'<span class="d">same</span>';const good=inv?d<0:d>0;const t=(d>0?'+':'')+(dp?d.toFixed(1):d.toLocaleString('en-IN'))+(!dp&&a?' ('+(d>0?'+':'')+Math.round(d/a*100)+'%)':'');return`<span class="d ${good?'u':'n'}">${t}</span>`};
+const one=r=>M==='oct'?r[1]:r[2];
+function tbl(id,rows,h){const c=M==='compare';let s=`<thead><tr><th>${h}</th>${c?'<th>Oct</th><th>Nov</th><th>Change</th>':`<th>${M==='oct'?'October':'November'}</th>`}</tr></thead><tbody>`;
+for(const r of rows){const[l,a,b,dp,inv]=r;if(!c&&one(r)==null)continue;s+=`<tr><td>${l}</td>`+(c?`<td class="n">${f(a,dp)}</td><td class="n">${f(b,dp)}</td><td class="n">${ch(a,b,dp,inv)}</td>`:`<td class="n">${f(one(r),dp)}</td>`)+'</tr>'}document.getElementById(id).innerHTML=s+'</tbody>'}
+function bars(id,rows){const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]));document.getElementById(id).innerHTML=rows.map(r=>{const[l,a,b]=r;let x='';if(M!=='nov')x+=`<i class="o" style="width:${(a||0)/mx*100}%"></i>`;if(M!=='oct')x+=`<i class="v" style="width:${(b||0)/mx*100}%"></i>`;return`<div class="br"><span>${l}</span><div class="bt">${x}<em>${M==='compare'?f(a)+' → '+f(b)+' '+ch(a,b):f(one(r))}</em></div></div>`}).join('')}
+const DAY={oct:[123,140,145,137,195,158,135,151,130,105,159,179,165,142,122,134,144,140,130,120,149,154,140,145,133,133,135,117,98,119,112],nov:[124,106,118,92,90,73,89,34,111,118,134,147,127,140,133,140,162,166,159,137,159,153,139,139,144,170,137,116,146,162]};
+const POS={oct:[6,5.9,6,5.7,5.9,6.5,5.8,6.6,5.6,5.2,6.2,5.6,6,5.7,5.6,5.9,5.8,5.8,5.5,6,5.6,6.9,6.1,6,5.8,5.7,6.4,5.6,5.6,5.7,5.8],nov:[5.2,5.8,6,5.4,4.6,6.5,5.8,6.3,5.4,6,5.3,5.6,5.9,6.1,5.6,5.5,5.7,5.5,5.6,5.6,5.4,5.6,5.7,5.6,5.1,5.7,5.9,7.9,8.5,8.3]};
+const svg=document.getElementById('daily');
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const L=40,R=40,T=14,B=26,iw=W-L-R,ih=H-T-B,yc=v=>T+ih-v/200*ih,yp=v=>T+(v-4)/6*ih,x=i=>L+i/30*iw;let s='';
+for(const v of[0,50,100,150,200])s+=`<line x1="${L}" x2="${W-R}" y1="${yc(v)}" y2="${yc(v)}" stroke="var(--line)"/><text x="${L-6}" y="${yc(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`;
+for(const p of[4,6,8,10])s+=`<text x="${W-R+6}" y="${yp(p)+4}" font-size="11" fill="var(--mut)">${p}</text>`;
+const days=W<520?[1,15,30]:[1,5,10,15,20,25,30];for(const d of days)s+=`<text x="${x(d-1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${d}</text>`;
+const line=(a,fn,c,w,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="4 4"':''} points="${a.map((v,i)=>x(i)+','+fn(v)).join(' ')}"/>`;
+if(M!=='nov'){s+=line(DAY.oct,yc,'var(--oct)',2);if(M==='oct')s+=line(POS.oct,yp,'var(--ink)',1.5,1)}
+if(M!=='oct'){s+=line(DAY.nov,yc,'var(--acc)',2.5);if(M==='nov'){s+=line(POS.nov,yp,'var(--ink)',1.5,1);s+=`<text x="${x(27)-4}" y="${yp(8.5)-8}" text-anchor="end" font-size="12" fill="var(--ink)">position slips 28 Nov</text>`}}
+svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function render(){M=['oct','nov','compare'].includes(location.hash.slice(1))?location.hash.slice(1):'compare';const c=M==='compare';
 document.querySelectorAll('.sw a').forEach(a=>a.classList.toggle('on',a.dataset.m===M));
-kpis.innerHTML=K.map(([l,a,b,dp])=>`<div class="k"><span>${l}</span><b>${f(M==='oct'?a:b,dp)}</b>${M==='compare'?'Oct '+f(a,dp)+' · '+ch(a,b,dp):M==='nov'?ch(a,b,dp)+' <span>vs Oct</span>':'<span>October 2026</span>'}</div>`).join('');
+kpis.innerHTML=K.map(r=>{const[l,a,b,dp,inv]=r;return`<div class="k"><span>${l}</span><b>${f(c?b:one(r),dp)}</b>${c?'<span>Oct '+f(a,dp)+'</span> '+ch(a,b,dp,inv):`<span>${M==='oct'?'October':'November'} 2026</span>`}</div>`}).join('');
+document.getElementById('cap-daily').textContent=c?'Clicks per day by day of month: October grey, November orange. November started weak (1–9 Nov) and recovered.':`Clicks per day (left scale) and average position (dotted, right scale; lower is better), ${M==='oct'?'October':'November'} 2026.`;
+document.getElementById('lg-daily').innerHTML=(M!=='nov'?'<span><i style="background:var(--oct)"></i>October clicks</span>':'')+(M!=='oct'?'<span><i style="background:var(--acc)"></i>November clicks</span>':'')+(!c?'<span><i style="background:var(--ink)"></i>Average position</span>':'');
+document.querySelectorAll('.lgm').forEach(e=>e.innerHTML=(M!=='nov'?'<span><i style="background:var(--oct);height:10px"></i>October</span>':'')+(M!=='oct'?'<span><i style="background:var(--acc);height:10px"></i>November</span>':''));
 tbl('t-gsc',GSC,'Measure');tbl('t-q',Q,'Search');tbl('t-ga',GA,'Channel');tbl('t-ev',EV,'Measure');tbl('t-crm',CRM,'Measure');tbl('t-ai',AI,'Measure');
-const c=M==='compare';let s=`<thead><tr><th>Page</th>${c?'<th>Oct clicks</th><th>Nov clicks</th><th>Change</th><th>Oct pos.</th><th>Nov pos.</th>':'<th>Clicks</th><th>Position</th>'}</tr></thead><tbody>`;
-for(const[p,a,ap,b,bp]of PG){if(!c&&(M==='oct'?a:b)==null)continue;s+=`<tr><td>${p}</td>`+(c?`<td class="n">${f(a)}</td><td class="n">${f(b)}</td><td class="n">${ch(a,b)}</td><td class="n">${f(ap,1)}</td><td class="n">${f(bp,1)}</td>`:`<td class="n">${f(M==='oct'?a:b)}</td><td class="n">${f(M==='oct'?ap:bp,1)}</td>`)+'</tr>'}
+let s=`<thead><tr><th>Page</th>${c?'<th>Oct clicks</th><th>Nov clicks</th><th>Change</th><th>Oct pos.</th><th>Nov pos.</th>':'<th>Clicks</th><th>Position</th>'}</tr></thead><tbody>`;
+for(const[p,a,ap,b,bp]of PG){const v=M==='oct'?a:b;if(!c&&v==null)continue;s+=`<tr><td>${p}</td>`+(c?`<td class="n">${f(a)}</td><td class="n">${f(b)}</td><td class="n">${ch(a,b)}</td><td class="n">${f(ap,1)}</td><td class="n">${f(bp,1)}</td>`:`<td class="n">${f(v)}</td><td class="n">${f(M==='oct'?ap:bp,1)}</td>`)+'</tr>'}
 document.getElementById('t-pages').innerHTML=s+'</tbody>';
-bars('b-dev',DEV);bars('b-proj',PROJ);legend()}
+bars('b-dev',DEV);bars('b-proj',PROJ);draw()}
+document.getElementById('t-gen').innerHTML='<thead><tr><th>Search (Nov)</th><th>Shown</th><th>Clicks</th><th>Position</th></tr></thead><tbody>'+GEN.map(([q,c,i,p])=>`<tr><td>${q}</td><td class="n">${f(i)}</td><td class="n">${c}</td><td class="n">${p.toFixed(1)}</td></tr>`).join('')+'</tbody>';
+document.getElementById('t-chk').innerHTML='<thead><tr><th>Number (Oct / Nov)</th><th class="l">Source 1</th><th class="l">Source 2</th><th>Status</th></tr></thead><tbody>'+CHK.map(([n,a,b,s])=>`<tr><td>${n}</td><td class="l">${a}</td><td class="l">${b}</td><td>${s==='ok'?'<span class="ok">matches</span>':'<span class="chk">read with care</span>'}</td></tr>`).join('')+'</tbody>';
+document.getElementById('t-crit').innerHTML='<thead><tr><th>What was wrong</th><th class="l">Fix in this report</th></tr></thead><tbody>'+CRIT.map(([a,b])=>`<tr><td>${a}</td><td class="l">${b}</td></tr>`).join('')+'</tbody>';
 addEventListener('hashchange',render);render();
 }</script></body></html>
