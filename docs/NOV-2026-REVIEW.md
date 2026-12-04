@@ -95,3 +95,19 @@ run it when the owner says.
 3. Ask the CRM team to mark leads from the website / Google search separately.
 4. Run the AI check when the owner says (about 90 credits).
 5. Type ROI's November report into Agency check when it comes.
+
+## AI answers (free reports, pulled 4 Dec 2026)
+
+OpenSEO has only 5 credits, so its AI check could not run. These free reports were used instead.
+
+| What | Oct | Nov | Change | Note |
+|---|---|---|---|---|
+| Google AI Overviews + AI Mode: clicks to our site | 414 | 512 | +24% | Search Console > Generative AI report (beta). Rose while total Google clicks fell 10%. |
+| Google AI Overviews + AI Mode: times our pages were shown | 24.4k | 33.4k | +37% | Biggest rises: Ivory, Ivy, County 107, Cocoa pages. |
+| Visits sent by ChatGPT / Gemini (GA4 `ai-assistant` medium) | 77 | 72 | -6% | 1 enquiry in Nov, 0 in Oct. |
+| Copilot citations (Clarity > AI Visibility > Citation) | no data | 236 | | Tracking starts Nov. All from "county group" (208) and "county 107 noida" (28); non-branded 0. 58 AI-referred visits. Cited pages: home 116, who-we-are 92, county107 16, county107/overview 12. |
+| Copilot citations (Bing Webmaster > AI Performance) | ~8/day (Sep) | ~39/day (18-30 Nov) | | No data 7 Oct-17 Nov. 3-month total 840. Same two searches only. |
+
+What it means: Google's AI answers now send more visits (512 clicks in Nov, about 1 in 8 Google clicks). But every AI citation we can see is for people who already typed the County name. On general searches ("best villas in Noida") AI answers still do not cite the site. That is the gap.
+
+Where to find them: Search Console left menu > Performance > Generative AI; Clarity > Dashboard > AI Visibility > Citation (date picker > Custom); Bing Webmaster > AI Performance (3 M tab gives a daily table).

@@ -4456,3 +4456,8 @@ pull everything for November now, SEO and everything to be done, and update the 
 ## 4 Dec 2026: AI answers check not run
 
 - User said yes to running the OpenSEO AI answers check. It could not run: the account has 5 credits left. A run-now check costs 270 credits (the 90 is the price of the monthly scheduled check); the 30 Nov scheduled check was skipped for lack of credits. Next scheduled check is 31 Dec 2026 and needs 90 credits by then. Last real result is still 1 Nov (County named in 13 of 38 answers when project names are counted by hand).
+
+## 4 Dec 2026: AI answers from free reports
+
+- User: "do something else then ... search console also has new feature, maybe use clarity or google analytics, whatever is possible, can't top up". Then signed in to Search Console, Clarity and Bing in the browser pane.
+- Pulled Oct vs Nov: Search Console Generative AI report, GA4 ai-assistant sources, Clarity AI Visibility Citation, Bing AI Performance. Added "AI answers" section to the Nov 2026 review tab (rows 62-69; item 4 of "What to do now" reworded) and to docs/NOV-2026-REVIEW.md.
