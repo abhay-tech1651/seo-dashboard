@@ -4452,3 +4452,7 @@ pull everything for November now, SEO and everything to be done, and update the 
 - Found: GA google/organic jumped to ~560/day from 26-27 Nov while Search Console clicks stayed ~140/day; google/cpc fell; extra sessions on the ad landing pages. curl test: site keeps gclid through redirects. Found: positions slipped site-wide from 28 Nov.
 - Sheet: Agency check N5 = 74 (+ note); new tab Nov 2026 review (sheetId 23); Dashboard A7 warning line. Repo: docs/NOV-2026-REVIEW.md, LAYOUT.md, CONTEXT.md, README timeline. Sent the ads-tracking finding to the Google Ads session.
 - Later on 3 Dec: the Google Ads session (Ivory search strategy structure) replied that Google Ads' own search terms report shows paid clicks really fell 35-45% from 26 Nov (budget and target changes 25 Nov, 287 negatives 1 Dec). Warning a reworded in the Sheet (review tab rows 9, 40-42, 56; Dashboard A7) and the docs: about 420 extra "organic" visits a day that Google search did not send; source not proven.
+
+## 4 Dec 2026: AI answers check not run
+
+- User said yes to running the OpenSEO AI answers check. It could not run: the account has 5 credits left. A run-now check costs 270 credits (the 90 is the price of the monthly scheduled check); the 30 Nov scheduled check was skipped for lack of credits. Next scheduled check is 31 Dec 2026 and needs 90 credits by then. Last real result is still 1 Nov (County named in 13 of 38 answers when project names are counted by hand).
