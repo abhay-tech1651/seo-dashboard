@@ -26,8 +26,11 @@ Live Sheet's Oct/Nov numbers matched the verified pulls (clicks 4,289 / 3,865, s
 - Enquiries before Apr 2026 (0-3 a month) are tracking not set up, not a fall: noted on Data checks.
 - No home for AI / CRM numbers: new Manual monthly tab (Search Console Generative AI, Clarity, Bing, CRM Q/P/DQ).
 - Script robustness: retries on Google rate limits / outages; a skipped refresh now says so; missing tabs are created.
-**Owner action needed:** paste the new sheets/Code.gs into Extensions > Apps Script (replace all), save, then
-SEO > Refresh now. Until then Data checks shows "Waiting for the new script's first refresh".
+Deployed by Claude on 5 Dec 2026 18:48 IST (owner said "you do it, everything is logged in"): new Code.gs pasted into
+script 1crxYeKNae3yaBqdMXWGfjIBkNpg1WG_KVeqxBuaLpIe8DPVe8r22vF7W through the browser pane, saved, refreshNow run, completed
+without errors. First results: the GA "organic" leak is still on (10 of the last 30 days flagged; 26 Nov-4 Dec GA google /
+organic is 1.9x to 5.5x Search Console clicks). Average position recovered on 3-4 Dec (5.8, 6.0) after about 8.3 on 28 Nov-2 Dec.
+Data checks B7/B9 use FILTER (MAXIFS gave an error); B9 = average of the last 3 days.
 
 ## Where we stopped (3 Dec 2026)
 

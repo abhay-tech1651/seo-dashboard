@@ -4479,3 +4479,6 @@ pull everything for November now, SEO and everything to be done, and update the 
 - Code.gs: searches 1,000 -> 5,000 per month; final/fresh flag (Raw Google daily F); Raw GA daily; retries; lock message; auto-create tabs.
 - Sheet: new tabs Manual monthly (24), Data checks (25), Raw GA daily (17). See sheets/CONTEXT.md and LAYOUT.md.
 - Waiting on owner: paste new Code.gs into Apps Script and run Refresh now.
+- 5 Dec 18:48 IST: Claude deployed the new Code.gs in the Apps Script editor (browser pane, owner signed in) and ran
+  refreshNow: completed. Data checks: GA leak still on in Dec (GA google/organic 2-3x GSC clicks); position back to
+  about 6 on 3-4 Dec. Owner: "push everything after getting it done".
