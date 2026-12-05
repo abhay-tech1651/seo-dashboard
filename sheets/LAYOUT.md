@@ -934,3 +934,26 @@ Briefing helpers (added 27 Nov 2026), used by the Dashboard:
 - `H12`: Row count
 - `I12`: Changes after retrieval
 - `J12`: Check it yourself
+
+## Added 5 Dec 2026
+
+### Manual monthly (sheetId 24)
+Numbers no API gives: row 4 headers; one row per month (A is text "Nov 2026"). B Google AI answers clicks, C times shown
+(Search Console > Generative AI), D Copilot citations (Clarity), E Copilot citations from general searches, F Bing AI
+citations, G CRM organic leads, H Q, I P, J DQ, K typed by / date, L note. Yellow cells = typed. Oct/Nov/Sep filled 5 Dec.
+
+### Data checks (sheetId 25)
+- B5 days in last 30 with GA google/organic ≥ 1.6× Search Console clicks; C5 verdict.
+- B6 share of last month's clicks visible in Raw Google searches.
+- B7 latest 'final' day (Raw Google daily column F).
+- B8 enquiry tracking reliable from Apr 2026 (text).
+- B9 average position since 28 Nov 2026; C9 verdict.
+- B10 = DATA_STATUS.
+- Row 12 headers; A13 = SORT(FILTER('Raw GA daily'!A2:A…)) newest first; B13:G13 ARRAYFORMULAs: GSC clicks,
+  GA google/organic, ratio, verdict, final/fresh, GA enquiry events.
+
+### Raw GA daily (sheetId 17)
+Filled by the script: A date, B google / organic sessions, C Organic Search sessions, D all sessions, E Organic Search key events.
+
+### Raw Google daily column F
+"Counted": final or fresh (script, from a second Search Console call with dataState final). Column E stays the formula.

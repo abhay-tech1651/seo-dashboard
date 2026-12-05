@@ -4472,3 +4472,10 @@ pull everything for November now, SEO and everything to be done, and update the 
 - Report live: https://claude.ai/artifact/DFoy1DBeXbQbnqF2nB4a87 (slug 633f0530-335c-4199-90bf-a07b56466cb8), file dashboard/nov-2026-report.html.
   Data: data/gsc_daily_oct_nov.csv, data/generic_queries_nov.csv. Plan + critique: docs/AI-SEARCH-PLAN-DEC-JAN.md.
 - GSC Wizard needs /mcp sign-in; not used.
+
+## 5 Dec 2026: Sheet pipeline fixes
+
+- User: leave AI answer pages for now (strategy later); work on the dashboard, fix the daily pipeline, data exact, manual reports OK.
+- Code.gs: searches 1,000 -> 5,000 per month; final/fresh flag (Raw Google daily F); Raw GA daily; retries; lock message; auto-create tabs.
+- Sheet: new tabs Manual monthly (24), Data checks (25), Raw GA daily (17). See sheets/CONTEXT.md and LAYOUT.md.
+- Waiting on owner: paste new Code.gs into Apps Script and run Refresh now.

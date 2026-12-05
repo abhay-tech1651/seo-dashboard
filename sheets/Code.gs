@@ -19,7 +19,8 @@ const CONFIG = {
   gscSite: 'https://www.countygroup.in/',   // Search Console property
   ga4Property: '389974595',                 // Google Analytics 4 property "County Group"
   tz: 'Asia/Kolkata',
-  searchesPerMonth: 1000,                   // biggest searches kept per month
+  searchesPerMonth: 5000,                   // biggest searches kept per month (was 1000 until 5 Dec 2026: too few, new-buyer searches were cut off)
+  gaGscFlagRatio: 1.6,                      // Data checks: flag a day when GA google / organic visits exceed Search Console clicks by this ratio
 };
 
 const TAB = {
@@ -31,6 +32,8 @@ const TAB = {
   sources: 'Raw GA sources',
   landing: 'Raw GA landing pages',
   enquiries: 'Raw GA enquiries',
+  gaDaily: 'Raw GA daily',
+  checks: 'Data checks',
   log: 'Data Sources',
 };
 
@@ -61,8 +64,8 @@ function onPeriodChange() {}
 function refresh_(why) {
   const ss = SpreadsheetApp.getActive();
   const lock = LockService.getDocumentLock();
-  if (!lock.tryLock(120000)) return;
   const status = ss.getRangeByName('DATA_STATUS');
+  if (!lock.tryLock(120000)) { status.setValue('Refresh skipped: another refresh was still running. Try SEO > Refresh now in a few minutes.'); return; }
   try {
     status.setValue('Refreshing now (' + why + '). This takes two or three minutes.');
     SpreadsheetApp.flush();
@@ -75,12 +78,19 @@ function refresh_(why) {
     const dailyRows = gsc_({ startDate: dStart, endDate: dEnd, dimensions: ['date'], dataState: 'all' })
       .sort((a, b) => (a.keys[0] < b.keys[0] ? -1 : 1));
     if (!dailyRows.length) throw new Error('Search Console sent no daily rows.');
+    // Column E marks days Google has finished counting ('final'); the latest 2-3 days are 'fresh' and can still move.
+    const finalRows = gsc_({ startDate: dStart, endDate: dEnd, dimensions: ['date'], dataState: 'final' });
+    const lastFinal = finalRows.reduce((m, r) => (r.keys[0] > m ? r.keys[0] : m), '');
     const daily = dailyRows.map((r) => [toDate_(r.keys[0]), r.clicks, r.impressions, r.position]);
-    write_(ss, TAB.daily, daily, 4, false);
+    write_(ss, TAB.daily, daily, 4, false);   // column E is a formula; the final/fresh flag goes in column F
+    const dsh = ss.getSheetByName(TAB.daily);
+    dsh.getRange('F1').setValue('Counted');
+    if (dsh.getLastRow() >= 2) dsh.getRange(2, 6, dsh.getLastRow() - 1, 1).clearContent();
+    dsh.getRange(2, 6, daily.length, 1).setValues(dailyRows.map((r) => [r.keys[0] <= lastFinal ? 'final' : 'fresh']));
     const firstDay = dailyRows[0].keys[0];
     const lastDay = dailyRows[dailyRows.length - 1].keys[0];
-    log.push(gscLog_(TAB.daily + '!A1:D' + (daily.length + 1), "dimensions ['date']", firstDay + ' to ' + lastDay, daily.length, runAt,
-      'Dates turned into date cells. Nothing else changed.', firstDay, lastDay));
+    log.push(gscLog_(TAB.daily + '!A1:F' + (daily.length + 1), "dimensions ['date']", firstDay + ' to ' + lastDay, daily.length, runAt,
+      'Dates turned into date cells. Column F: final (Google finished counting, up to ' + lastFinal + ') or fresh (may still move).', firstDay, lastDay));
 
     // 2. The periods: every whole month from the first full month, the current month so far,
     //    and, when the current month is not finished, the same days of the month before and of
@@ -137,7 +147,17 @@ function refresh_(why) {
       span, runAt, enq.rows.length, enq.note,
       '=HYPERLINK("https://analytics.google.com/analytics/web/#/p' + CONFIG.ga4Property + '/reports/intelligenthome","Open Google Analytics")']);
 
-    // 6. Record what was fetched.
+    // 6. Google Analytics per day, for the Data checks tab: visits from google / organic, all Organic
+    //    Search, all visits, and enquiry events from Organic Search. A day where GA's google / organic
+    //    visits run far above Search Console clicks means visits are being mislabelled (26 Nov 2026 case).
+    const gaDaily = gaDaily_(months[0].start, lastDay);
+    write_(ss, TAB.gaDaily, gaDaily, 5, false);
+    log.push([TAB.gaDaily + '!A1:E' + (gaDaily.length + 1), 'Google Analytics 4', 'Property ' + CONFIG.ga4Property + ' (Data API runReport)',
+      'Apps Script in this file, read-only', 'Sessions by date: google / organic, Organic Search channel, all channels; key events from Organic Search',
+      months[0].start + ' to ' + lastDay, runAt, gaDaily.length, 'One row per day. Used by Data checks.',
+      '=HYPERLINK("https://analytics.google.com/analytics/web/#/p' + CONFIG.ga4Property + '/reports/intelligenthome","Open Google Analytics")']);
+
+    // 7. Record what was fetched.
     const sh = ss.getSheetByName(TAB.log);
     ss.getRangeByName('FETCHED_PERIODS').setValues([
       [toDate_(periods[0].start)], [toDate_(lastDay)],
@@ -187,6 +207,18 @@ function periods_(firstDay, lastDay) {
 }
 
 function label_(d) { return Utilities.formatDate(d, CONFIG.tz, 'MMM yyyy'); }
+
+/** GA per day: [date, google/organic visits, Organic Search visits, all visits, Organic Search key events]. */
+function gaDaily_(start, end) {
+  const by = {};
+  const row = (d) => (by[d] = by[d] || [toDate_(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6)), 0, 0, 0, 0]);
+  const gm = { filter: { fieldName: 'sessionSourceMedium', stringFilter: { matchType: 'EXACT', value: 'google / organic' } } };
+  const org = { filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { matchType: 'EXACT', value: 'Organic Search' } } };
+  ga_(start, end, 'date', gm, null, 'x', ['sessions']).forEach((r) => { row(r[1])[1] = r[2]; });
+  ga_(start, end, 'date', org, null, 'x', ['sessions', 'keyEvents']).forEach((r) => { row(r[1])[2] = r[2]; row(r[1])[4] = r[3]; });
+  ga_(start, end, 'date', null, null, 'x', ['sessions']).forEach((r) => { row(r[1])[3] = r[2]; });
+  return Object.keys(by).sort().map((k) => by[k]);
+}
 
 /* ------------------------------------------------------------------ Google APIs (read-only) */
 
@@ -260,10 +292,16 @@ function enquiries_(months, slices, lastDay, keyOf, organic) {
 }
 
 function call_(url, body, name) {
-  const res = UrlFetchApp.fetch(url, {
-    method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
-    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true,
-  });
+  let res;
+  for (let attempt = 0; attempt < 4; attempt++) {   // retry Google's rate limits and short outages
+    res = UrlFetchApp.fetch(url, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true,
+    });
+    const code = res.getResponseCode();
+    if (code !== 429 && code < 500) break;
+    Utilities.sleep(2000 * Math.pow(2, attempt));
+  }
   const text = res.getContentText();
   if (res.getResponseCode() !== 200) {
     let msg = text;
@@ -280,7 +318,7 @@ function call_(url, body, name) {
  * With 'textKey', column A is set to plain text first so period names like "Oct 2026" stay text.
  */
 function write_(ss, name, rows, width, textKey) {
-  const sh = ss.getSheetByName(name);
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
   const last = sh.getLastRow();
   if (last >= 2) sh.getRange(2, 1, last - 1, width).clearContent();
   if (rows.length) {

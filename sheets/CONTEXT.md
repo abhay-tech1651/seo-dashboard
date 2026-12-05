@@ -14,6 +14,21 @@ Sheet, works on phone. The claude.ai dashboards still exist but the Sheet is the
 It is built for daily use by Abhay and Bhavik, for the manager, and for auditing the SEO agency
 (ROI Mantra) month by month.
 
+## Where we stopped (5 Dec 2026): pipeline fixes
+
+Owner: "focus on the dashboard; fix the inner pipeline of the daily code; data must be exact; manual reports can be added".
+Live Sheet's Oct/Nov numbers matched the verified pulls (clicks 4,289 / 3,865, shown 132,958 / 127,507, GA organic
+5,125 / 6,562, enquiry events 72 / 37). Problems found and fixed:
+- Searches capped at 1,000 per month: the Searches tab saw only 59% of last month's clicks. Code.gs now keeps 5,000.
+- Fresh (unfinished) Search Console days looked final: Raw Google daily column F now says final / fresh.
+- The 26 Nov GA "organic" leak had no automatic check: new Raw GA daily tab + Data checks tab flags any day where GA
+  google / organic visits are 1.6x Search Console clicks.
+- Enquiries before Apr 2026 (0-3 a month) are tracking not set up, not a fall: noted on Data checks.
+- No home for AI / CRM numbers: new Manual monthly tab (Search Console Generative AI, Clarity, Bing, CRM Q/P/DQ).
+- Script robustness: retries on Google rate limits / outages; a skipped refresh now says so; missing tabs are created.
+**Owner action needed:** paste the new sheets/Code.gs into Extensions > Apps Script (replace all), save, then
+SEO > Refresh now. Until then Data checks shows "Waiting for the new script's first refresh".
+
 ## Where we stopped (3 Dec 2026)
 
 Owner: "pull everything for November now, SEO and everything, update the SEO dashboard, analysis for
