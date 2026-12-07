@@ -957,3 +957,5 @@ Filled by the script: A date, B google / organic sessions, C Organic Search sess
 
 ### Raw Google daily column F
 "Counted": final or fresh (script, from a second Search Console call with dataState final). Column E stays the formula.
+
+- **Findings** (sheetId 26, added 7 Dec 2026): 12 findings for the manager, each with numbers, likely reason, how sure, and where to verify. Copy in docs/FINDINGS-NOV-2026.md.
