@@ -959,3 +959,4 @@ Filled by the script: A date, B google / organic sessions, C Organic Search sess
 "Counted": final or fresh (script, from a second Search Console call with dataState final). Column E stays the formula.
 
 - **Findings** (sheetId 26, added 7 Dec 2026): 12 findings for the manager, each with numbers, likely reason, how sure, and where to verify. Copy in docs/FINDINGS-NOV-2026.md.
+- **ROI Nov check** (sheetId 27, 9 Dec 2026): line-by-line check of ROI's Nov deck. Agency check row Nov filled (6,351 / 6,299 / 3,865). Copy in docs/ROI-NOV-2026-CHECK.md.
