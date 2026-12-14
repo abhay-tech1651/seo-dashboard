@@ -1,0 +1,20 @@
+metric,label,oct,nov,source
+gsc_clicks,Clicks from Google search,4289,3865,Search Console
+gsc_impressions,Times shown in Google,132958,127507,Search Console
+gsc_position,Average position,5.9,5.9,Search Console
+brand_clicks,Clicks on searches naming County or a project,2404,2083,Search Console (Sheet method)
+nonbrand_clicks,Clicks on searches without our name (new buyers),206,182,Search Console (Sheet method)
+hidden_clicks,Clicks on searches Google hides,1679,1600,Search Console
+ga_sessions,Visits from Google search (google / organic),4819,6299,Google Analytics
+ga_users,Visitors from Google search,3395,5200,Google Analytics
+ga_key_events,Enquiry events from Google search,69,34,Google Analytics
+organic_channel,Organic Search channel visits,5125,6562,Google Analytics
+referral,Referral visits,197,121,Google Analytics
+direct,Direct visits,7674,1584,Google Analytics
+paid_sessions,Paid search visits (google / cpc),96082,7978,Google Analytics
+display_sessions,NYO Display visits,13808,138,Google Analytics
+leads,Organic leads,93,74,CRM
+qualified,Qualified organic leads,25,14,CRM
+roi_sessions,Organic visits ROI reports,4759,6351,ROI deck
+roi_users,Organic users ROI reports,3436,5292,ROI deck
+roi_srd,Search + Referral + Direct ROI reports,6360,7780,ROI deck
